@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truyện IO - Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #fafafa;
+      --bg-card: #ffffff;
+      --bg-header: #ffffff;
+      --text: #111111;
+      --text-secondary: #666666;
+      --text-tertiary: #999999;
+      --border: #e5e5e5;
+      --accent: #ff5a00;
+      --accent-hover: #e04e00;
+      --accent-light: rgba(255,90,0,0.07);
+      --accent-glow: 0 0 20px rgba(255,90,0,0.15);
+      --shadow: 0 1px 6px rgba(0,0,0,0.03);
+      --shadow-hover: 0 4px 20px rgba(0,0,0,0.06);
+      --radius: 6px;
+      --radius-lg: 10px;
+      --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --bg-header: #0a0a0a;
+      --text: #f5f5f5;
+      --text-secondary: #888888;
+      --text-tertiary: #555555;
+      --border: #1e1e1e;
+      --accent: #ff6b00;
+      --accent-hover: #ff8533;
+      --accent-light: rgba(255,107,0,0.1);
+      --accent-glow: 0 0 20px rgba(255,107,0,0.2);
+      --shadow: 0 1px 6px rgba(0,0,0,0.25);
+      --shadow-hover: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      transition: background .2s, color .2s;
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; height: 56px; gap: 32px;
+    }
+    .logo { font-size: 20px; font-weight: 700; color: var(--accent); letter-spacing: -.5px; text-decoration: none; }
+    .nav { display: flex; gap: 24px; }
+    .nav a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .15s; cursor: pointer; }
+    .nav a:hover, .nav a.active { color: var(--accent); }
+    .header-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+    .search-box {
+      display: flex; align-items: center;
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0 12px; height: 36px; width: 220px;
+    }
+    .search-box input {
+      border: none; background: none; outline: none;
+      color: var(--text); font-size: 13px; width: 100%; font-family: var(--font);
+    }
+    .search-box input::placeholder { color: var(--text-tertiary); }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-light); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .theme-btn {
+      background: none; border: none; color: var(--text-secondary); cursor: pointer;
+      font-size: 18px; padding: 4px; line-height: 1;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; letter-spacing: -.3px; }
+    .section-title .accent { color: var(--accent); }
+
+    /* ===== STORY GRID ===== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 640px) {
+      .story-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow .2s, transform .15s;
+      cursor: pointer;
+    }
+    .story-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .story-cover {
+      width: 100%; aspect-ratio: 3/4;
+      background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 32px; font-weight: 300;
+      position: relative;
+    }
+    .story-cover .badge {
+      position: absolute; top: 8px; left: 8px;
+      background: var(--accent); color: #fff;
+      font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 3px;
+      letter-spacing: .3px; box-shadow: 0 0 12px rgba(255,90,0,0.4);
+    }
+    .story-info { padding: 12px; }
+    .story-title { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .story-meta { font-size: 11px; color: var(--text-tertiary); display: flex; gap: 8px; align-items: center; }
+    .story-meta .rate { color: var(--accent); font-weight: 500; }
+    .story-meta .dot { color: var(--border); }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 40px;
+      display: flex; gap: 32px;
+    }
+    .hero-cover {
+      width: 200px; aspect-ratio: 3/4; flex-shrink: 0;
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 48px; font-weight: 300;
+    }
+    .hero-body { flex: 1; }
+    .hero-body h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; letter-spacing: -.5px; }
+    .hero-body .author { color: var(--text-secondary); font-size: 14px; margin-bottom: 12px; }
+    .hero-body .desc { color: var(--text-secondary); font-size: 14px; line-height: 1.7; margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .hero-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .hero-tags span {
+      font-size: 11px; padding: 2px 10px; border-radius: 3px;
+      background: var(--accent-light); color: var(--accent); font-weight: 500;
+      border: 1px solid var(--border);
+    }
+    .hero-actions { display: flex; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 24px; border-radius: var(--radius);
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      border: none; font-family: var(--font);
+      transition: all .15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: var(--accent-glow); }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 0 30px rgba(255,90,0,0.3); }
+    .btn-outline {
+      background: none; color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 6px 16px; font-size: 12px; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; align-items: center; text-align: center; padding: 20px; }
+      .hero-cover { width: 140px; }
+      .hero-actions { justify-content: center; }
+    }
+
+    /* ===== CHAPTER LIST ===== */
+    .chapter-list { display: flex; flex-direction: column; }
+    .chapter-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background .1s;
+      cursor: pointer;
+    }
+    .chapter-item:hover { background: var(--accent-light); }
+    .chapter-item:first-child { border-top: 1px solid var(--border); }
+    .chapter-num { font-size: 13px; font-weight: 500; }
+    .chapter-meta { font-size: 11px; color: var(--text-tertiary); }
+    .chapter-price { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+    /* ===== READING PAGE ===== */
+    .reading-container { max-width: 720px; margin: 0 auto; padding: 40px 24px; }
+    .reading-title { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 6px; letter-spacing: -.3px; }
+    .reading-chapter { font-size: 14px; color: var(--text-secondary); text-align: center; margin-bottom: 32px; }
+    .reading-content { font-size: 16px; line-height: 1.9; color: var(--text); }
+    .reading-content p { margin-bottom: 1.2em; }
+    .reading-nav { display: flex; justify-content: space-between; margin-top: 40px; gap: 12px; }
+    .reading-nav .btn { flex: 1; justify-content: center; }
+
+    /* ===== SHOP ===== */
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .shop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px; text-align: center;
+      transition: box-shadow .2s;
+      cursor: pointer;
+    }
+    .shop-card:hover { box-shadow: var(--shadow-hover); }
+    .shop-card .price { font-size: 24px; font-weight: 700; color: var(--accent); margin: 12px 0; }
+    .shop-card .price span { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+    .shop-card .label { font-size: 13px; font-weight: 500; }
+    .shop-card .desc { font-size: 12px; color: var(--text-tertiary); margin-bottom: 16px; }
+
+    /* ===== DASHBOARD ===== */
+    .dash-layout { display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
+    .dash-sidebar { display: flex; flex-direction: column; gap: 4px; }
+    .dash-sidebar a {
+      display: block; padding: 8px 12px; border-radius: var(--radius);
+      font-size: 13px; color: var(--text-secondary); text-decoration: none;
+      transition: all .1s; cursor: pointer;
+    }
+    .dash-sidebar a:hover, .dash-sidebar a.active { background: var(--accent-light); color: var(--accent); }
+    .dash-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stat-card .num { font-size: 24px; font-weight: 700; }
+    .stat-card .label { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .5px; }
+
+    @media (max-width: 640px) {
+      .dash-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ===== RANKING ===== */
+    .rank-list { display: flex; flex-direction: column; }
+    .rank-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rank-num { width: 24px; font-size: 14px; font-weight: 600; color: var(--text-tertiary); }
+    .rank-num.top { color: var(--accent); }
+    .rank-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-light); flex-shrink: 0; }
+    .rank-info { flex: 1; }
+    .rank-info .name { font-size: 13px; font-weight: 500; }
+    .rank-info .detail { font-size: 11px; color: var(--text-tertiary); }
+    .rank-value { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    /* ===== TABS ===== */
+    .tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .tab {
+      padding: 10px 20px; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .15s;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ===== ADMIN ===== */
+    .admin-layout { display: grid; grid-template-columns: 240px 1fr; gap: 0; min-height: calc(100vh - 56px); }
+    .admin-sidebar {
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .admin-sidebar .section-label {
+      font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 1px;
+      padding: 16px 20px 8px; font-weight: 600;
+    }
+    .admin-sidebar a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 20px; font-size: 13px; color: var(--text-secondary);
+      text-decoration: none; cursor: pointer;
+      transition: all .1s; border-left: 3px solid transparent;
+    }
+    .admin-sidebar a:hover { background: var(--accent-light); color: var(--text); }
+    .admin-sidebar a.active {
+      background: var(--accent-light); color: var(--accent);
+      border-left-color: var(--accent); font-weight: 500;
+    }
+    .admin-sidebar .badge-count {
+      margin-left: auto; font-size: 10px; background: var(--accent); color: #fff;
+      padding: 1px 6px; border-radius: 10px; font-weight: 600;
+    }
+    .admin-content { padding: 32px; overflow-y: auto; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .admin-header h2 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+
+    /* ===== TABLE ===== */
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; padding: 12px 16px;
+      font-weight: 600; color: var(--text-secondary); font-size: 11px;
+      text-transform: uppercase; letter-spacing: .5px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--accent-light); }
+    .status {
+      font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 3px;
+      display: inline-block;
+    }
+    .status.active { background: rgba(22,163,74,0.1); color: #16a34a; }
+    .status.pending { background: rgba(255,90,0,0.1); color: var(--accent); }
+    .status.banned { background: rgba(220,38,38,0.1); color: #dc2626; }
+    .status.draft { background: rgba(100,100,100,0.1); color: var(--text-secondary); }
+
+    /* ===== ADMIN STATS ===== */
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .admin-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .admin-stat .num { font-size: 28px; font-weight: 700; line-height: 1.2; }
+    .admin-stat .num.accent { color: var(--accent); }
+    .admin-stat .label { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+    .admin-stat .change { font-size: 11px; margin-top: 6px; }
+    .admin-stat .change.up { color: #16a34a; }
+    .admin-stat .change.down { color: #dc2626; }
+
+    /* ===== CONFIG GROUP ===== */
+    .config-group { margin-bottom: 28px; }
+    .config-group h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+    .config-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+    }
+    .config-row:first-child { border-top: 1px solid var(--border); }
+    .config-row .info .name { font-size: 13px; font-weight: 500; }
+    .config-row .info .desc { font-size: 11px; color: var(--text-tertiary); }
+    .config-row .value input {
+      width: 120px; padding: 6px 10px; border: 1px solid var(--border);
+      border-radius: var(--radius); font-size: 13px; text-align: right;
+      background: var(--bg); color: var(--text); font-family: var(--font);
+    }
+    .toggle {
+      width: 40px; height: 22px; border-radius: 11px; background: var(--border);
+      cursor: pointer; position: relative; transition: background .15s;
+      border: none; padding: 0;
+    }
+    .toggle.on { background: var(--accent); }
+    .toggle::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 18px; height: 18px; border-radius: 50%; background: #fff;
+      transition: transform .15s;
+    }
+    .toggle.on::after { transform: translateX(18px); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,0.5); align-items: center; justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--bg-card); border-radius: var(--radius-lg);
+      padding: 24px; width: 480px; max-width: 90vw;
+      border: 1px solid var(--border);
+    }
+    .modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+    .modal label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: var(--text-secondary); }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: var(--radius); font-size: 13px; margin-bottom: 12px;
+      background: var(--bg); color: var(--text); font-family: var(--font);
+    }
+    .modal textarea { height: 80px; resize: vertical; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+    /* ===== PAGES ===== */
+    .page { display: none; }
+    .page.active { display: block; }
+    .admin-page { display: none; }
+    .admin-page.active { display: block; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px; margin-top: 60px;
+      color: var(--text-tertiary); font-size: 12px;
+      text-align: center;
+    }
+
+    /* ===== MISC ===== */
+    .flex { display: flex; }
+    .flex-center { align-items: center; }
+    .gap-8 { gap: 8px; }
+    .gap-12 { gap: 12px; }
+    .ml-auto { margin-left: auto; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="switchPage('home',document.querySelector('.nav a'))">Truyện IO</a>
+    <div class="nav">
+      <a href="#" class="active" onclick="switchPage('home',this)">Khám phá</a>
+      <a href="#" onclick="switchPage('ranking',this)">BXH</a>
+      <a href="#" onclick="switchPage('shop',this)">Cửa hàng</a>
+      <a href="#" onclick="switchPage('dashboard',this)">Cá nhân</a>
+      <a href="#" onclick="switchPage('admin',this)" style="color:var(--accent)">Admin</a>
+    </div>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Tìm truyện...">
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀</button>
+      <div class="avatar">A</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== USER PAGES ==================== -->
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-cover">📖</div>
+      <div class="hero-body">
+        <h1>Đế Vương Thiên Hạ</h1>
+        <div class="author">Tác giả · Tàng Thư Viện</div>
+        <div class="hero-tags">
+          <span>Kiếm Hiệp</span>
+          <span>Huyền Huyễn</span>
+          <span>Ngôn Tình</span>
+        </div>
+        <div class="desc">Chàng trai trẻ xuyên không vào thế giới tu chân, mang theo trí nhớ của kiếp trước để bước lên con đường chinh phục thiên hạ. Liệu hắn có thể thay đổi vận mệnh và trở thành bá chủ?</div>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Đọc từ đầu</button>
+          <button class="btn btn-outline">Theo dõi</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Truyện <span class="accent">đề cử</span></div>
+    <div class="story-grid">
+      <div class="story-card"><div class="story-cover"><span class="badge">Mới</span>📖</div><div class="story-info"><div class="story-title">Đế Vương Thiên Hạ</div><div class="story-meta"><span class="rate">★ 4.8</span><span class="dot">·</span><span>123 chương</span></div></div></div>
+      <div class="story-card"><div class="story-cover">📖</div><div class="story-info"><div class="story-title">Vạn Cổ Đệ Nhất Kiếm</div><div class="story-meta"><span class="rate">★ 4.6</span><span class="dot">·</span><span>89 chương</span></div></div></div>
+      <div class="story-card"><div class="story-cover"><span class="badge">Mới</span>📖</div><div class="story-info"><div class="story-title">Thần Đồng Tu Tiên</div><div class="story-meta"><span class="rate">★ 4.7</span><span class="dot">·</span><span>256 chương</span></div></div></div>
+      <div class="story-card"><div class="story-cover">📖</div><div class="story-info"><div class="story-title">Cửu Tinh Thiên Thư</div><div class="story-meta"><span class="rate">★ 4.5</span><span class="dot">·</span><span>178 chương</span></div></div></div>
+      <div class="story-card"><div class="story-cover">📖</div><div class="story-info"><div class="story-title">Bất Diệt Thần Vương</div><div class="story-meta"><span class="rate">★ 4.4</span><span class="dot">·</span><span>312 chương</span></div></div></div>
+      <div class="story-card"><div class="story-cover"><span class="badge">Hot</span>📖</div><div class="story-info"><div class="story-title">Thiên Hạ Vô Địch</div><div class="story-meta"><span class="rate">★ 4.9</span><span class="dot">·</span><span>431 chương</span></div></div></div>
+    </div>
+
+    <div class="section-title" style="margin-top:40px">Tiếp tục <span class="accent">đọc</span></div>
+    <div class="chapter-list" style="max-width:600px">
+      <div class="chapter-item"><div><div class="chapter-num">Đế Vương Thiên Hạ · Chương 42</div><div class="chapter-meta">Còn 3 phút · 12 phút trước</div></div><span>→</span></div>
+      <div class="chapter-item"><div><div class="chapter-num">Vạn Cổ Đệ Nhất Kiếm · Chương 15</div><div class="chapter-meta">Còn 5 phút · 2 giờ trước</div></div><span>→</span></div>
+    </div>
+  </div>
+
+  <!-- RANKING -->
+  <div id="page-ranking" class="page">
+    <div class="section-title">Bảng xếp hạng <span class="accent">truyện</span></div>
+    <div class="tabs"><div class="tab active">Yêu thích</div><div class="tab">Bán chạy</div><div class="tab">Đọc nhiều</div></div>
+    <div class="rank-list" style="max-width:600px">
+      <div class="rank-item"><div class="rank-num top">1</div><div class="rank-avatar"></div><div class="rank-info"><div class="name">Đế Vương Thiên Hạ</div><div class="detail">Kiếm Hiệp · Tàng Thư Viện</div></div><div class="rank-value">★ 4.8</div></div>
+      <div class="rank-item"><div class="rank-num top">2</div><div class="rank-avatar"></div><div class="rank-info"><div class="name">Thiên Hạ Vô Địch</div><div class="detail">Huyền Huyễn · Lục Đạo</div></div><div class="rank-value">★ 4.9</div></div>
+      <div class="rank-item"><div class="rank-num top">3</div><div class="rank-avatar"></div><div class="rank-info"><div class="name">Thần Đồng Tu Tiên</div><div class="detail">Tu Chân · Vô Danh</div></div><div class="rank-value">★ 4.7</div></div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <div id="page-shop" class="page">
+    <div class="section-title">Cửa hàng <span class="accent">Xu</span></div>
+    <div class="shop-grid" style="max-width:700px">
+      <div class="shop-card"><div class="label">Gói Cơ Bản</div><div class="price">1,000 <span>Xu</span></div><div class="desc">10,000₫ · Dùng để mở chapter</div><button class="btn btn-primary btn-sm">Mua ngay</button></div>
+      <div class="shop-card"><div class="label">Gói Phổ Biến</div><div class="price">5,000 <span>Xu</span></div><div class="desc">50,000₫ · Dùng để mở chapter</div><button class="btn btn-primary btn-sm">Mua ngay</button></div>
+      <div class="shop-card"><div class="label">Gói Cao Cấp</div><div class="price">20,000 <span>Xu</span></div><div class="desc">200,000₫ · Dùng để mở chapter</div><button class="btn btn-primary btn-sm">Mua ngay</button></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dashboard" class="page">
+    <div class="dash-layout">
+      <div class="dash-sidebar">
+        <a href="#" class="active">Tổng quan</a>
+        <a href="#">Thư viện</a>
+        <a href="#">Lịch sử đọc</a>
+        <a href="#">Ví của tôi</a>
+        <a href="#">Viết truyện</a>
+        <a href="#">Cài đặt</a>
+      </div>
+      <div>
+        <div class="dash-stats">
+          <div class="stat-card"><div class="num">12</div><div class="label">Truyện theo dõi</div></div>
+          <div class="stat-card"><div class="num">2,450</div><div class="label">Xu vàng</div></div>
+          <div class="stat-card"><div class="num">680</div><div class="label">Xu bạc</div></div>
+          <div class="stat-card"><div class="num">7</div><div class="label">Ngày liên tiếp</div></div>
+        </div>
+        <div class="section-title" style="margin-top:32px">Tủ truyện của tôi</div>
+        <div class="story-grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">
+          <div class="story-card"><div class="story-cover">📖</div><div class="story-info"><div class="story-title">Đế Vương Thiên Hạ</div><div class="story-meta"><span>Chương 42</span></div></div></div>
+          <div class="story-card"><div class="story-cover">📖</div><div class="story-info"><div class="story-title">Vạn Cổ Đệ Nhất Kiếm</div><div class="story-meta"><span>Chương 15</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PAGE ==================== -->
+  <div id="page-admin" class="page">
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <div class="admin-sidebar">
+        <div class="section-label">Quản trị</div>
+        <a href="#" class="active" onclick="switchAdmin('dashboard',this)">📊 Bảng điều khiển</a>
+        <a href="#" onclick="switchAdmin('users',this)">👥 Người dùng</a>
+        <a href="#" onclick="switchAdmin('content',this)">📚 Nội dung</a>
+        <a href="#" onclick="switchAdmin('moderation',this)">🚨 Kiểm duyệt<span class="badge-count">12</span></a>
+
+        <div class="section-label">Cấu hình</div>
+        <a href="#" onclick="switchAdmin('config',this)">⚙️ Cài đặt chung</a>
+        <a href="#" onclick="switchAdmin('flags',this)">🚩 Feature Flags</a>
+        <a href="#" onclick="switchAdmin('shop-mgmt',this)">🛒 Quản lý cửa hàng</a>
+        <a href="#" onclick="switchAdmin('sensitive',this)">🔞 Từ nhạy cảm</a>
+
+        <div class="section-label">Hệ thống</div>
+        <a href="#" onclick="switchAdmin('audit',this)">📋 Nhật ký</a>
+        <a href="#" onclick="switchAdmin('health',this)">❤️ Tình trạng</a>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="admin-content">
+
+        <!-- DASHBOARD -->
+        <div id="admin-dashboard" class="admin-page active">
+          <div class="admin-header"><h2>Bảng điều khiển</h2><span style="font-size:12px;color:var(--text-tertiary)">Hôm nay, 27/05/2026</span></div>
+          <div class="admin-stats">
+            <div class="admin-stat"><div class="num accent">12,480</div><div class="label">Người dùng</div><div class="change up">↑ 128 tuần qua</div></div>
+            <div class="admin-stat"><div class="num accent">1,247</div><div class="label">Truyện</div><div class="change up">↑ 23 tuần qua</div></div>
+            <div class="admin-stat"><div class="num accent">48,392</div><div class="label">Chương</div><div class="change up">↑ 892 tuần qua</div></div>
+            <div class="admin-stat"><div class="num accent">₫12.6M</div><div class="label">Doanh thu tháng</div><div class="change up">↑ 15.3%</div></div>
+            <div class="admin-stat"><div class="num">892</div><div class="label">Chờ duyệt</div><div class="change" style="color:var(--accent)">Cần xử lý</div></div>
+          </div>
+          <div class="admin-header"><h2>Hoạt động gần đây</h2></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Thời gian</th><th>Người dùng</th><th>Hành động</th><th>Chi tiết</th></tr>
+              <tr><td style="color:var(--text-tertiary)">14:32</td><td><span class="flex flex-center gap-8"><span class="avatar" style="width:24px;height:24px;font-size:10px">N</span> Nguyễn Văn A</span></td><td>Đăng truyện</td><td>"Đế Vương Thiên Hạ" <span class="status pending">Chờ duyệt</span></td></tr>
+              <tr><td style="color:var(--text-tertiary)">14:15</td><td><span class="flex flex-center gap-8"><span class="avatar" style="width:24px;height:24px;font-size:10px">T</span> Trần Thị B</span></td><td>Nạp xu</td><td>5,000xu · 50,000₫ <span class="status active">Hoàn tất</span></td></tr>
+              <tr><td style="color:var(--text-tertiary)">13:50</td><td><span class="flex flex-center gap-8"><span class="avatar" style="width:24px;height:24px;font-size:10px">L</span> Lê Văn C</span></td><td>Báo cáo</td><td>Chapter vi phạm <span class="status pending">Chờ xử lý</span></td></tr>
+              <tr><td style="color:var(--text-tertiary)">13:20</td><td><span class="flex flex-center gap-8"><span class="avatar" style="width:24px;height:24px;font-size:10px">P</span> Phạm D</span></td><td>Rút tiền</td><td>500,000₫ · Ngân hàng <span class="status pending">Đang xử lý</span></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div id="admin-users" class="admin-page">
+          <div class="admin-header"><h2>Người dùng</h2><div class="flex gap-8"><input style="padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--bg);color:var(--text);width:200px;font-family:var(--font)" placeholder="Tìm email, username..."><button class="btn btn-primary btn-sm">Tìm</button></div></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Người dùng</th><th>Email</th><th>Vai trò</th><th>Xu vàng</th><th>Xu bạc</th><th>Trạng thái</th><th></th></tr>
+              <tr><td><span class="flex flex-center gap-8"><span class="avatar" style="width:28px;height:28px;font-size:11px">N</span> Nguyễn Văn A</span></td><td style="color:var(--text-secondary)">nguyenvana@email.com</td><td><span class="status active" style="background:var(--accent-light);color:var(--accent)">Admin</span></td><td>12,450</td><td>3,200</td><td><span class="status active">Hoạt động</span></td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span class="avatar" style="width:28px;height:28px;font-size:11px">T</span> Trần Thị B</span></td><td style="color:var(--text-secondary)">tranthib@email.com</td><td><span class="status pending" style="background:var(--accent-light);color:var(--accent)">Mod</span></td><td>5,200</td><td>8,900</td><td><span class="status active">Hoạt động</span></td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span class="avatar" style="width:28px;height:28px;font-size:11px">L</span> Lê Văn C</span></td><td style="color:var(--text-secondary)">levanc@email.com</td><td><span class="status draft">User</span></td><td>890</td><td>1,450</td><td><span class="status pending" style="background:var(--accent-light);color:var(--accent)">Chờ xác thực</span></td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span class="avatar" style="width:28px;height:28px;font-size:11px">P</span> Phạm Văn D</span></td><td style="color:var(--text-secondary)">phamvd@email.com</td><td><span class="status draft">User</span></td><td>120</td><td>6,700</td><td><span class="status banned">Bị cấm</span></td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+            </table>
+          </div>
+          <div class="flex flex-center" style="justify-content:space-between;margin-top:12px">
+            <span style="font-size:12px;color:var(--text-tertiary)">1-4 / 12,480 người dùng</span>
+            <div class="flex gap-8"><button class="btn btn-outline btn-sm">‹ Trước</button><button class="btn btn-primary btn-sm">1</button><button class="btn btn-outline btn-sm">2</button><button class="btn btn-outline btn-sm">3</button><button class="btn btn-outline btn-sm">Sau ›</button></div>
+          </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div id="admin-content" class="admin-page">
+          <div class="admin-header"><h2>Nội dung</h2><div class="flex gap-8"><button class="btn btn-outline btn-sm">Thể loại</button><button class="btn btn-primary btn-sm">+ Thêm truyện</button></div></div>
+          <div class="tabs"><div class="tab active">Truyện</div><div class="tab">Chapter</div><div class="tab">Thể loại</div></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Truyện</th><th>Tác giả</th><th>Chương</th><th>Lượt xem</th><th>Trạng thái</th><th>Ngày đăng</th><th></th></tr>
+              <tr><td><span class="flex flex-center gap-8"><span style="width:28px;height:28px;border-radius:4px;background:var(--accent-light);display:inline-flex;align-items:center;justify-content:center;font-size:12px">📖</span> Đế Vương Thiên Hạ</span></td><td style="color:var(--text-secondary)">Tàng Thư Viện</td><td>123</td><td>45.2K</td><td><span class="status active">Đang ra</span></td><td style="color:var(--text-tertiary)">12/03/2026</td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span style="width:28px;height:28px;border-radius:4px;background:var(--accent-light);display:inline-flex;align-items:center;justify-content:center;font-size:12px">📖</span> Vạn Cổ Đệ Nhất Kiếm</span></td><td style="color:var(--text-secondary)">Lục Đạo</td><td>89</td><td>28.7K</td><td><span class="status active">Đang ra</span></td><td style="color:var(--text-tertiary)">05/01/2026</td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span style="width:28px;height:28px;border-radius:4px;background:var(--accent-light);display:inline-flex;align-items:center;justify-content:center;font-size:12px">📖</span> Thần Đồng Tu Tiên</span></td><td style="color:var(--text-secondary)">Vô Danh</td><td>256</td><td>89.1K</td><td><span class="status active">Đang ra</span></td><td style="color:var(--text-tertiary)">20/11/2025</td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span style="width:28px;height:28px;border-radius:4px;background:var(--accent-light);display:inline-flex;align-items:center;justify-content:center;font-size:12px">📖</span> Cửu Tinh Thiên Thư</span></td><td style="color:var(--text-secondary)">Thiên Hà</td><td>178</td><td>34.5K</td><td><span class="status pending" style="background:var(--accent-light);color:var(--accent)">Tạm dừng</span></td><td style="color:var(--text-tertiary)">08/08/2025</td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- MODERATION -->
+        <div id="admin-moderation" class="admin-page">
+          <div class="admin-header"><h2>Kiểm duyệt</h2><span style="font-size:12px;color:var(--text-tertiary)">12 mục chờ xử lý</span></div>
+          <div class="tabs"><div class="tab active">Chờ duyệt</div><div class="tab">Báo cáo</div><div class="tab">Đã xử lý</div></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Nội dung</th><th>Người gửi</th><th>Lý do</th><th>Ngày</th><th></th></tr>
+              <tr><td>Chapter 43 - "Đế Vương Thiên Hạ"</td><td>Nguyễn Văn A</td><td><span class="status pending">Chờ duyệt</span></td><td style="color:var(--text-tertiary)">2 phút trước</td><td><div class="flex gap-8"><button class="btn btn-success btn-sm">Duyệt</button><button class="btn btn-danger btn-sm">Từ chối</button></div></td></tr>
+              <tr><td>Bình luận tại Chapter 15</td><td>Trần Thị B</td><td>Spam, quảng cáo</td><td style="color:var(--text-tertiary)">15 phút trước</td><td><div class="flex gap-8"><button class="btn btn-success btn-sm">Duyệt</button><button class="btn btn-danger btn-sm">Từ chối</button></div></td></tr>
+              <tr><td>Truyện "Tiên Hiệp Kỳ Duyên"</td><td>Lê Văn C</td><td>Vi phạm bản quyền</td><td style="color:var(--text-tertiary)">1 giờ trước</td><td><div class="flex gap-8"><button class="btn btn-success btn-sm">Duyệt</button><button class="btn btn-danger btn-sm">Từ chối</button></div></td></tr>
+              <tr><td>Chapter 89 - "Vạn Cổ Đệ Nhất Kiếm"</td><td>Phạm Văn D</td><td>Lỗi chính tả nghiêm trọng</td><td style="color:var(--text-tertiary)">3 giờ trước</td><td><div class="flex gap-8"><button class="btn btn-success btn-sm">Duyệt</button><button class="btn btn-danger btn-sm">Từ chối</button></div></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- CONFIG -->
+        <div id="admin-config" class="admin-page">
+          <div class="admin-header"><h2>Cài đặt chung</h2><button class="btn btn-primary btn-sm">Lưu tất cả</button></div>
+          <div class="config-group">
+            <h3>Kinh tế Xu</h3>
+            <div class="config-row"><div class="info"><div class="name">Tỷ giá 1,000 Gold</div><div class="desc">Giá gói xu cơ bản</div></div><div class="value"><input type="text" value="10,000"> ₫</div></div>
+            <div class="config-row"><div class="info"><div class="name">Tỷ giá 5,000 Gold</div><div class="desc">Giá gói xu phổ biến</div></div><div class="value"><input type="text" value="50,000"> ₫</div></div>
+            <div class="config-row"><div class="info"><div class="name">Tỷ giá 20,000 Gold</div><div class="desc">Giá gói xu cao cấp</div></div><div class="value"><input type="text" value="200,000"> ₫</div></div>
+            <div class="config-row"><div class="info"><div class="name">Đổi Silver → Gold</div><div class="desc">100 Silver = 1 Gold</div></div><div class="value"><input type="text" value="100"> Silver / Gold</div></div>
+            <div class="config-row"><div class="info"><div class="name">Giới hạn đổi / ngày</div><div class="desc">Số lần tối đa mỗi ngày</div></div><div class="value"><input type="text" value="5"> lần</div></div>
+          </div>
+          <div class="config-group">
+            <h3>Chia sẻ doanh thu</h3>
+            <div class="config-row"><div class="info"><div class="name">Tác giả nhận</div><div class="desc">Phần trăm doanh thu cho tác giả</div></div><div class="value"><input type="text" value="50"> %</div></div>
+            <div class="config-row"><div class="info"><div class="name">Nền tảng nhận</div><div class="desc">Phần trăm doanh thu cho platform</div></div><div class="value"><input type="text" value="50"> %</div></div>
+            <div class="config-row"><div class="info"><div class="name">Rút tối thiểu</div><div class="desc">Số dư tối thiểu để rút tiền</div></div><div class="value"><input type="text" value="200,000"> ₫</div></div>
+          </div>
+          <div class="config-group">
+            <h3>Thưởng & Sự kiện</h3>
+            <div class="config-row"><div class="info"><div class="name">Check-in hằng ngày</div><div class="desc">Silver xu thưởng mỗi lần check-in</div></div><div class="value"><input type="text" value="50"> Silver</div></div>
+            <div class="config-row"><div class="info"><div class="name">Giới thiệu bạn bè</div><div class="desc">Thưởng cho người giới thiệu</div></div><div class="value"><input type="text" value="50"> Silver</div></div>
+            <div class="config-row"><div class="info"><div class="name">Người được giới thiệu</div><div class="desc">Thưởng cho người mới</div></div><div class="value"><input type="text" value="20"> Silver</div></div>
+          </div>
+        </div>
+
+        <!-- FEATURE FLAGS -->
+        <div id="admin-flags" class="admin-page">
+          <div class="admin-header"><h2>Feature Flags</h2><button class="btn btn-primary btn-sm">Lưu thay đổi</button></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Tính năng</th><th>Mô tả</th><th style="text-align:center">Trạng thái</th></tr>
+              <tr><td style="font-weight:500">Check-in hằng ngày</td><td style="color:var(--text-secondary);font-size:12px">Cho phép user check-in nhận thưởng</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+              <tr><td style="font-weight:500">Giới thiệu bạn bè</td><td style="color:var(--text-secondary);font-size:12px">Hệ thống referral</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+              <tr><td style="font-weight:500">Sự kiện</td><td style="color:var(--text-secondary);font-size:12px">Tổ chức sự kiện trong-app</td><td style="text-align:center"><button class="toggle"></button></td></tr>
+              <tr><td style="font-weight:500">Cửa hàng</td><td style="color:var(--text-secondary);font-size:12px">Shop bán avatar border, badge</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+              <tr><td style="font-weight:500">Audio đọc truyện</td><td style="color:var(--text-secondary);font-size:12px">Web Speech API</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+              <tr><td style="font-weight:500">Bình luận</td><td style="color:var(--text-secondary);font-size:12px">Cho phép bình luận chapter</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+              <tr><td style="font-weight:500">Bảng xếp hạng</td><td style="color:var(--text-secondary);font-size:12px">Hiển thị ranking</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+              <tr><td style="font-weight:500">Push notification</td><td style="color:var(--text-secondary);font-size:12px">Web Push API</td><td style="text-align:center"><button class="toggle"></button></td></tr>
+              <tr><td style="font-weight:500">CAPTCHA</td><td style="color:var(--text-secondary);font-size:12px">Bật captcha cho đăng nhập</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+              <tr><td style="font-weight:500">Nội dung 18+</td><td style="color:var(--text-secondary);font-size:12px">Cho phép truyện người lớn</td><td style="text-align:center"><button class="toggle"></button></td></tr>
+              <tr><td style="font-weight:500">Bảo trì</td><td style="color:var(--text-secondary);font-size:12px">Chế độ bảo trì toàn hệ thống</td><td style="text-align:center"><button class="toggle"></button></td></tr>
+              <tr><td style="font-weight:500">Quét từ nhạy cảm</td><td style="color:var(--text-secondary);font-size:12px">Lọc từ nhạy cảm khi hiển thị (slash/dot/star/similar)</td><td style="text-align:center"><button class="toggle on"></button></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- SHOP MANAGEMENT -->
+        <div id="admin-shop-mgmt" class="admin-page">
+          <div class="admin-header"><h2>Quản lý cửa hàng</h2><button class="btn btn-primary btn-sm">+ Thêm item</button></div>
+          <div class="tabs"><div class="tab active">Avatar Border</div><div class="tab">Gói Xu</div><div class="tab">Badge</div></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Item</th><th>Giá</th><th>Loại</th><th>CSS Class</th><th>Trạng thái</th><th></th></tr>
+              <tr><td><span class="flex flex-center gap-8"><span style="width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:var(--accent-light)">✦</span> Viền Cam Neon</span></td><td style="font-weight:600;color:var(--accent)">500 Silver</td><td style="font-size:12px;color:var(--text-secondary)">Border</td><td style="font-size:12px;font-family:monospace">border-neon</td><td><span class="status active">Bán</span></td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span style="width:32px;height:32px;border-radius:50%;border:2px solid #9ca3af;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:rgba(156,163,175,0.1)">✦</span> Viền Bạc</span></td><td style="font-weight:600;color:var(--accent)">300 Silver</td><td style="font-size:12px;color:var(--text-secondary)">Border</td><td style="font-size:12px;font-family:monospace">border-silver</td><td><span class="status active">Bán</span></td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+              <tr><td><span class="flex flex-center gap-8"><span style="width:32px;height:32px;border-radius:50%;border:2px solid #f0b429;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:rgba(240,180,41,0.1)">✦</span> Viền Vàng VIP</span></td><td style="font-weight:600;color:var(--accent)">2,000 Silver</td><td style="font-size:12px;color:var(--text-secondary)">Border</td><td style="font-size:12px;font-family:monospace">border-gold</td><td><span class="status pending" style="background:var(--accent-light);color:var(--accent)">Ẩn</span></td><td><button class="btn btn-outline btn-sm">Sửa</button></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- SENSITIVE WORDS -->
+        <div id="admin-sensitive" class="admin-page">
+          <div class="admin-header"><h2>Từ nhạy cảm</h2><div class="flex gap-8"><button class="btn btn-outline btn-sm">Reset mặc định</button><button class="btn btn-primary btn-sm">Lưu thay đổi</button></div></div>
+          <div class="config-group">
+            <h3>Cấu hình chung</h3>
+            <div class="config-row">
+              <div class="info"><div class="name">Bật tính năng</div><div class="desc">Quét và thay thế từ nhạy cảm khi hiển thị (server-side render)</div></div>
+              <div class="value"><button class="toggle on"></button></div>
+            </div>
+            <div class="config-row">
+              <div class="info"><div class="name">Chế độ mặc định</div><div class="desc">Áp dụng cho từ không override riêng</div></div>
+              <div class="value">
+                <select style="padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--bg);color:var(--text);font-family:var(--font)">
+                  <option>slash — chèn //</option>
+                  <option>dot — chèn ...</option>
+                  <option>star — thay *</option>
+                  <option selected>similar — ký tự tương tự</option>
+                </select>
+              </div>
+            </div>
+            <div class="config-row">
+              <div class="info"><div class="name">Whole-word matching</div><div class="desc">Chỉ match từ độc lập, tránh false positive trong từ ghép</div></div>
+              <div class="value"><button class="toggle on"></button></div>
+            </div>
+          </div>
+          <div class="config-group">
+            <h3>Bảng ký tự tương tự <span style="font-size:11px;color:var(--text-tertiary);font-weight:400">· dùng cho chế độ similar</span></h3>
+            <div class="config-row"><div class="info"><div class="name">a → @</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row"><div class="info"><div class="name">b → 8</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row"><div class="info"><div class="name">e → 3</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row"><div class="info"><div class="name">g → 9</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row"><div class="info"><div class="name">i → 1</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row"><div class="info"><div class="name">o → 0</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row"><div class="info"><div class="name">s → $</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row"><div class="info"><div class="name">t → 7</div></div><div class="value" style="gap:8px;display:flex"><span class="status active">Mặc định</span><button class="btn btn-outline btn-sm">Sửa</button></div></div>
+            <div class="config-row" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="info"><div class="name" style="color:var(--accent)">Ký tự Việt</div><div class="desc">Tự động chuyển sang dạng không dấu rồi áp dụng similar map</div></div><div class="value" style="gap:8px;display:flex"><span class="status pending" style="background:var(--accent-light);color:var(--accent)">Built-in</span></div></div>
+            <div class="config-row" style="border-top:none;justify-content:center;padding:8px">
+              <button class="btn btn-outline btn-sm" style="color:var(--accent)">+ Thêm cặp ký tự</button>
+            </div>
+          </div>
+          <div class="admin-header"><h2>Danh sách từ nhạy cảm</h2><div class="flex gap-8"><input style="padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--bg);color:var(--text);width:200px;font-family:var(--font)" placeholder="Tìm từ..."><button class="btn btn-outline btn-sm">Import TXT</button><button class="btn btn-primary btn-sm">+ Thêm từ</button></div></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Từ</th><th>Chế độ</th><th>Kích hoạt</th><th>Ngày tạo</th><th></th></tr>
+              <tr><td style="font-weight:500">địt</td><td><span class="status active" style="background:var(--accent-light);color:var(--accent)">similar</span></td><td><button class="toggle on"></button></td><td style="color:var(--text-tertiary)">27/05/2026</td><td><div class="flex gap-8"><button class="btn btn-outline btn-sm">Sửa</button><button class="btn btn-danger btn-sm">Xoá</button></div></td></tr>
+              <tr><td style="font-weight:500">chó</td><td><span class="status active" style="background:var(--accent-light);color:var(--accent)">similar</span></td><td><button class="toggle on"></button></td><td style="color:var(--text-tertiary)">27/05/2026</td><td><div class="flex gap-8"><button class="btn btn-outline btn-sm">Sửa</button><button class="btn btn-danger btn-sm">Xoá</button></div></td></tr>
+              <tr><td style="font-weight:500">lồn</td><td><span class="status active" style="background:var(--accent-light);color:var(--accent)">slash</span></td><td><button class="toggle on"></button></td><td style="color:var(--text-tertiary)">27/05/2026</td><td><div class="flex gap-8"><button class="btn btn-outline btn-sm">Sửa</button><button class="btn btn-danger btn-sm">Xoá</button></div></td></tr>
+              <tr><td style="font-weight:500">sex</td><td><span class="status draft">default</span></td><td><button class="toggle on"></button></td><td style="color:var(--text-tertiary)">26/05/2026</td><td><div class="flex gap-8"><button class="btn btn-outline btn-sm">Sửa</button><button class="btn btn-danger btn-sm">Xoá</button></div></td></tr>
+              <tr><td style="font-weight:500">đĩ</td><td><span class="status active" style="background:var(--accent-light);color:var(--accent)">dot</span></td><td><button class="toggle"></button></td><td style="color:var(--text-tertiary)">25/05/2026</td><td><div class="flex gap-8"><button class="btn btn-outline btn-sm">Sửa</button><button class="btn btn-danger btn-sm">Xoá</button></div></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- AUDIT LOG -->
+        <div id="admin-audit" class="admin-page">
+          <div class="admin-header"><h2>Nhật ký hoạt động</h2></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Thời gian</th><th>Admin</th><th>Hành động</th><th>Đối tượng</th><th>Chi tiết</th></tr>
+              <tr><td style="color:var(--text-tertiary)">27/05 14:30</td><td>Nguyễn Văn A</td><td>Cập nhật config</td><td>system_config</td><td style="font-size:12px;color:var(--text-secondary)">Thay đổi tỷ giá 1,000 Gold: 10,000₫ → 12,000₫</td></tr>
+              <tr><td style="color:var(--text-tertiary)">27/05 13:45</td><td>Trần Thị B</td><td>Phê duyệt</td><td>story/abc-123</td><td style="font-size:12px;color:var(--text-secondary)">Duyệt truyện "Tiên Hiệp Kỳ Duyên"</td></tr>
+              <tr><td style="color:var(--text-tertiary)">27/05 11:20</td><td>Nguyễn Văn A</td><td>Cấm user</td><td>user/xyz-789</td><td style="font-size:12px;color:var(--text-secondary)">Cấm user "phamvd" vì spam</td></tr>
+              <tr><td style="color:var(--text-tertiary)">26/05 09:00</td><td>Nguyễn Văn A</td><td>Set role</td><td>user/def-456</td><td style="font-size:12px;color:var(--text-secondary)">Set mod cho "Trần Thị B"</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- HEALTH -->
+        <div id="admin-health" class="admin-page">
+          <div class="admin-header"><h2>Tình trạng hệ thống</h2></div>
+          <div class="admin-stats" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+            <div class="admin-stat"><div class="num" style="color:#16a34a">●</div><div class="label">Next.js (Vercel)</div><div style="font-size:12px;color:var(--text-tertiary)">Response time: 45ms</div></div>
+            <div class="admin-stat"><div class="num" style="color:#16a34a">●</div><div class="label">Fastify API (Render)</div><div style="font-size:12px;color:var(--text-tertiary)">Response time: 82ms</div></div>
+            <div class="admin-stat"><div class="num" style="color:#16a34a">●</div><div class="label">Supabase DB</div><div style="font-size:12px;color:var(--text-tertiary)">Connections: 12/100</div></div>
+            <div class="admin-stat"><div class="num" style="color:#16a34a">●</div><div class="label">Cloudflare R2</div><div style="font-size:12px;color:var(--text-tertiary)">Storage: 2.3GB / 10GB</div></div>
+            <div class="admin-stat"><div class="num" style="color:#16a34a">●</div><div class="label">VNPay</div><div style="font-size:12px;color:var(--text-tertiary)">Last: 3 phút trước</div></div>
+            <div class="admin-stat"><div class="num" style="color:#16a34a">●</div><div class="label">Resend Email</div><div style="font-size:12px;color:var(--text-tertiary)">Queued: 0</div></div>
+          </div>
+          <div class="admin-header" style="margin-top:24px"><h2>Sao lưu gần đây</h2></div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Thời gian</th><th>Kích thước</th><th>Trạng thái</th><th>Vị trí</th></tr>
+              <tr><td style="color:var(--text-tertiary)">27/05 03:00</td><td>1.2 GB</td><td><span class="status active">Thành công</span></td><td style="font-size:12px;font-family:monospace;color:var(--text-secondary)">R2:/backups/truyenio_20260527.sql.gz</td></tr>
+              <tr><td style="color:var(--text-tertiary)">26/05 03:00</td><td>1.1 GB</td><td><span class="status active">Thành công</span></td><td style="font-size:12px;font-family:monospace;color:var(--text-secondary)">R2:/backups/truyenio_20260526.sql.gz</td></tr>
+              <tr><td style="color:var(--text-tertiary)">25/05 03:00</td><td>1.1 GB</td><td><span class="status active">Thành công</span></td><td style="font-size:12px;font-family:monospace;color:var(--text-secondary)">R2:/backups/truyenio_20260525.sql.gz</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Truyện IO · Nền tảng truyện chữ trực tuyến · Mọi nội dung thuộc về tác giả
+</div>
+
+<script>
+  function switchPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+
+  function switchAdmin(id, el) {
+    document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('admin-' + id).classList.add('active');
+    document.querySelectorAll('.admin-sidebar a').forEach(a => a.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? '' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('themeBtn').textContent = next === 'dark' ? '☾' : '☀';
+  }
+
+  // Toggle click handler
+  document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('toggle')) {
+      e.target.classList.toggle('on');
+    }
+  });
+</script>
+
+</body>
+</html>
