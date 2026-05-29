@@ -1,3 +1,4 @@
 .vercel
 .env
 .env.*
+curl_output.txt
